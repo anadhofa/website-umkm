@@ -25,6 +25,8 @@
       <nav class="subnav" aria-label="Navigasi halaman Produk">
         <a href="produk.html#kategori-title">Kategori Produk</a>
         <a href="produk.html#produk-pilihan-title">Produk Pilihan</a>
+        <a href="produk.html#produk-title">Katalog Produk</a>
+        <a href="produk.html#produk-dinamis-title">Data Produk</a>
         <a href="produk.html#harga-title">Daftar Harga</a>
       </nav>
     </div>
@@ -40,15 +42,6 @@
           <li>Chocolate</li>
           <li>Latte</li>
         </ul>
-      </section>
-      <section class="section" aria-labelledby="produk-dinamis-title">
-        <div class="section-header">
-          <p class="eyebrow">Data JavaScript</p>
-          <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-          <p id="produk-ringkasan">Data produk akan dimuat melalui JavaScript.</p>
-          <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
-        </div>
-        <div id="produk-dinamis" class="js-product-grid"></div>
       </section>
       <section
         class="product-selection"
@@ -97,6 +90,75 @@
           </article>
         </div>
       </section>
+      <section class="product-section" aria-labelledby="produk-title">
+        <div class="section-heading">
+          <p class="eyebrow">Katalog</p>
+          <h2 id="produk-title">Katalog Produk Cangkir Jeda</h2>
+          <p id="produk-status" class="produk-status">Produk belum dimuat.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori produk">
+          <button
+            type="button"
+            class="filter-button is-active"
+            data-filter="Semua"
+            aria-pressed="true"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="Coffee"
+            aria-pressed="false"
+          >
+            Kopi
+          </button>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="Cold"
+            aria-pressed="false"
+          >
+            Dingin
+          </button>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="Chocolate"
+            aria-pressed="false"
+          >
+            Cokelat
+          </button>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="Latte"
+            aria-pressed="false"
+          >
+            Latte
+          </button>
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="Snack"
+            aria-pressed="false"
+          >
+            Snack
+          </button>
+        </div>
+
+        <div id="produk-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+      <section class="section" aria-labelledby="produk-dinamis-title">
+        <div class="section-header">
+          <p class="eyebrow">Data Dinamis</p>
+          <h2 id="produk-dinamis-title">Data Produk</h2>
+          <p id="produk-ringkasan">Data produk akan dimuat melalui JavaScript.</p>
+          <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
+        </div>
+        <div id="produk-dinamis" class="js-product-grid"></div>
+      </section>
       <section aria-labelledby="harga-title">
         <h2 id="harga-title">Daftar Harga</h2>
         <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
@@ -120,7 +182,7 @@
               <th scope="row">Cold Coffee Mint</th>
               <td rowspan="2">Minuman Dingin</td>
               <td class="price">Rp25.000</td>
-              <td>Tersedia</td>
+              <td>Terbatas</td>
               <td>Minuman kopi dingin yang menyegarkan.</td>
             </tr>
             <tr>
@@ -139,7 +201,7 @@
             <tr>
               <th scope="row">Affogato Coffee</th>
               <td class="price">Rp28.000</td>
-              <td>Tersedia</td>
+              <td>Habis</td>
               <td>Kopi dengan perpaduan es krim yang lembut.</td>
             </tr>
             <tr>
@@ -165,7 +227,7 @@
               <th scope="row">Strawberry Latte</th>
               <td>Latte</td>
               <td class="price">Rp27.000</td>
-              <td>Tersedia</td>
+              <td>Terbatas</td>
               <td>Latte dengan rasa stroberi yang segar.</td>
             </tr>
           </tbody>
