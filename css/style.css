@@ -711,6 +711,26 @@ th[colspan] {
   line-height: 1.45;
 }
 
+.field-error,
+.form-feedback {
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+}
+
+[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.form-feedback.success {
+  color: #166534;
+}
+
 .contact-form input:not([type="radio"]),
 .contact-form select,
 .contact-form textarea {

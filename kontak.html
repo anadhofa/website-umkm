@@ -26,10 +26,22 @@
       <h1>Kontak Cangkir Jeda</h1>
       <p>Silakan kirim pertanyaan tentang produk, pesanan, atau kerja sama.</p>
       <div class="contact-grid">
-        <form id="form-kontak" class="contact-form" action="#" method="post">
+        <form
+          id="form-kontak"
+          class="contact-form"
+          action="#"
+          method="post"
+          novalidate
+        >
           <p class="required-note">
             <span class="required-mark" aria-hidden="true">*</span> Wajib diisi
           </p>
+          <p
+            id="form-feedback"
+            class="form-feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
           <div class="field">
             <label for="nama"
               >Nama lengkap<span class="required-mark" aria-hidden="true"
@@ -43,9 +55,10 @@
               autocomplete="name"
               required
               minlength="3"
-              aria-describedby="nama-help"
+              aria-describedby="nama-help nama-error"
             />
             <p class="field-hint" id="nama-help">contoh: Lee Jeno</p>
+            <p id="nama-error" class="field-error" aria-live="polite" hidden></p>
           </div>
 
           <div class="field">
@@ -60,26 +73,31 @@
               type="email"
               autocomplete="email"
               required
-              aria-describedby="email-help"
+              aria-describedby="email-help email-error"
             />
             <p class="field-hint" id="email-help">contoh: lee.jeno@gmail.com</p>
+            <p id="email-error" class="field-error" aria-live="polite" hidden></p>
           </div>
 
           <div class="field">
-            <label for="Whatsapp"
+            <label for="telepon"
               >Nomor WhatsApp<span class="required-mark" aria-hidden="true"
                 >*</span
               ></label
             >
             <input
-              id="Whatsapp"
-              name="Whatsapp"
+              id="telepon"
+              name="telepon"
               type="tel"
               autocomplete="tel"
               required
-              aria-describedby="Whatsapp-help"
+              pattern="(?:\+62|62|0)8[1-9](?: ?[0-9]){7,10}"
+              aria-describedby="telepon-help telepon-error"
             />
-            <p class="field-hint" id="Whatsapp-help">Contoh: 0812 3456 7890</p>
+            <p class="field-hint" id="telepon-help">
+              Contoh: 0812 3456 7890 atau +6281234567890.
+            </p>
+            <p id="telepon-error" class="field-error" aria-live="polite" hidden></p>
           </div>
 
           <div class="field">
@@ -94,7 +112,7 @@
               id="kategori"
               name="kategori"
               required
-              aria-describedby="kategori-help"
+              aria-describedby="kategori-help kategori-error"
             >
               <option value="">Pilih kategori</option>
               <option value="cold">Cold</option>
@@ -105,9 +123,45 @@
             <p class="field-hint" id="kategori-help">
               Pilih kategori yang paling sesuai.
             </p>
+            <p
+              id="kategori-error"
+              class="field-error"
+              aria-live="polite"
+              hidden
+            ></p>
           </div>
 
-          <fieldset aria-describedby="metode-pesanan-help">
+          <div class="field">
+            <label for="paket"
+              >Paket/produk yang diminati<span
+                class="required-mark"
+                aria-hidden="true"
+                >*</span
+              ></label
+            >
+            <select
+              id="paket"
+              name="paket"
+              required
+              aria-describedby="paket-help paket-error"
+            >
+              <option value="">Pilih paket/produk</option>
+              <option value="Cold Coffee Mint">Cold Coffee Mint</option>
+              <option value="Cold Brew Aren">Cold Brew Aren</option>
+              <option value="Coffee Mint">Coffee Mint</option>
+              <option value="Affogato Coffee">Affogato Coffee</option>
+              <option value="Kopi Tubruk Signature">Kopi Tubruk Signature</option>
+              <option value="Caramel Macchiato">Caramel Macchiato</option>
+              <option value="Hot Chocolate">Hot Chocolate</option>
+              <option value="Strawberry Latte">Strawberry Latte</option>
+            </select>
+            <p class="field-hint" id="paket-help">
+              Pilih produk yang ingin ditanyakan.
+            </p>
+            <p id="paket-error" class="field-error" aria-live="polite" hidden></p>
+          </div>
+
+          <fieldset aria-describedby="metode-pesanan-help metode-pesanan-error">
             <legend>
               Metode pesanan<span class="required-mark" aria-hidden="true"
                 >*</span
@@ -135,9 +189,15 @@
               />
               Take away</label
             >
+            <p
+              id="metode-pesanan-error"
+              class="field-error"
+              aria-live="polite"
+              hidden
+            ></p>
           </fieldset>
 
-          <fieldset aria-describedby="topik-help">
+          <fieldset aria-describedby="topik-help topik-error">
             <legend>
               Topik pertanyaan<span class="required-mark" aria-hidden="true"
                 >*</span
@@ -174,6 +234,7 @@
               />
               Kerja sama</label
             >
+            <p id="topik-error" class="field-error" aria-live="polite" hidden></p>
           </fieldset>
 
           <div class="field">
@@ -187,12 +248,32 @@
               name="pesan"
               rows="5"
               required
-              minlength="10"
-              aria-describedby="pesan-help"
+              minlength="20"
+              aria-describedby="pesan-help pesan-error"
             ></textarea>
             <p class="field-hint" id="pesan-help">
-              Tulis pesanan dan kebutuhan anda di sini.
+              Tulis pesan minimal 20 karakter.
             </p>
+            <p id="pesan-error" class="field-error" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="setuju">
+              <input
+                id="setuju"
+                name="setuju"
+                type="checkbox"
+                required
+                aria-describedby="setuju-help setuju-error"
+              />
+              Saya setuju data yang saya isi ditampilkan di preview dan disimpan
+              di browser ini.
+              <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <p class="field-hint" id="setuju-help">
+              Data disimpan hanya di browser ini dan tidak dikirim ke server.
+            </p>
+            <p id="setuju-error" class="field-error" aria-live="polite" hidden></p>
           </div>
 
           <button type="submit">Tampilkan Preview</button>
