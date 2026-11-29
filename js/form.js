@@ -2,7 +2,15 @@ const form = document.querySelector("#form-kontak");
 const preview = document.querySelector("#preview-form");
 const formFeedback = document.querySelector("#form-feedback");
 const STORAGE_KEY = "cangkir-jeda-form-kontak-v1";
-const fieldIds = ["nama", "email", "telepon", "paket", "pesan", "setuju"];
+const fieldIds = [
+  "nama",
+  "email",
+  "telepon",
+  "kategori",
+  "paket",
+  "pesan",
+  "setuju",
+];
 const fields = form
   ? fieldIds
       .map((id) => form.querySelector(`#${id}`))
@@ -19,11 +27,27 @@ const topikInputs = form
 
 function getFieldError(field) {
   const validity = field.validity;
+  const requiredMessages = {
+    nama: "Nama lengkap wajib diisi.",
+    email: "Email wajib diisi.",
+    telepon: "Nomor WhatsApp wajib diisi.",
+    kategori: "Pilih kategori yang diminati.",
+    paket: "Pilih paket atau produk yang diminati.",
+    pesan: "Pesan wajib diisi.",
+    setuju: "Anda harus menyetujui penggunaan data.",
+  };
 
-  if (validity.valueMissing) return "Bagian ini wajib diisi.";
-  if (validity.typeMismatch) return "Format data belum sesuai.";
-  if (validity.tooShort) return `Isi minimal ${field.minLength} karakter.`;
-  if (validity.patternMismatch) return "Format belum sesuai contoh yang diminta.";
+  if (validity.valueMissing) {
+    return requiredMessages[field.id] ?? `${field.name} wajib diisi.`;
+  }
+  if (validity.typeMismatch) return "Masukkan alamat email dengan format nama@domain.com.";
+  if (validity.tooShort) {
+    const label = field.id === "nama" ? "Nama lengkap" : "Pesan";
+    return `${label} harus berisi minimal ${field.minLength} karakter.`;
+  }
+  if (validity.patternMismatch) {
+    return "Masukkan nomor WhatsApp dengan format 0812 3456 7890 atau +6281234567890.";
+  }
 
   return "";
 }
@@ -52,7 +76,11 @@ function validasiRadioGroup(inputs) {
   const error = fieldset?.querySelector(".field-error");
   const dipilih = radios.some((radio) => radio.checked);
   const wajib = radios.some((radio) => radio.required);
-  const pesan = wajib && !dipilih ? "Pilih salah satu opsi." : "";
+  const pesan = !wajib || dipilih
+    ? ""
+    : radios[0]?.name === "metode_pesanan"
+      ? "Pilih metode pesanan: Dine in atau Take away."
+      : "Pilih topik pertanyaan: Informasi produk, Status pesanan, atau Kerja sama.";
 
   radios.forEach((radio) => {
     radio.setCustomValidity("");
@@ -72,31 +100,6 @@ function validasiRadioGroup(inputs) {
 }
 
 if (form) {
-  form.addEventListener("focusout", (event) => {
-    const control = event.target;
-
-    if (!(control instanceof HTMLInputElement ||
-        control instanceof HTMLSelectElement ||
-        control instanceof HTMLTextAreaElement)) {
-      return;
-    }
-
-    if (control.type === "radio") {
-      const fieldset = control.closest("fieldset");
-      const fokusBerpindahKeluar =
-        fieldset &&
-        !(event.relatedTarget instanceof Node &&
-          fieldset.contains(event.relatedTarget));
-
-      if (fokusBerpindahKeluar) {
-        validasiRadioGroup(fieldset.querySelectorAll('input[type="radio"]'));
-      }
-      return;
-    }
-
-    validasiField(control);
-  });
-
   form.addEventListener("input", (event) => {
     const control = event.target;
 
@@ -104,7 +107,7 @@ if (form) {
       (control instanceof HTMLInputElement ||
         control instanceof HTMLTextAreaElement) &&
       control.type !== "radio" &&
-      control.getAttribute("aria-invalid") === "true"
+      control.type !== "checkbox"
     ) {
       validasiField(control);
     }
@@ -115,8 +118,7 @@ if (form) {
 
     if (
       control instanceof HTMLInputElement &&
-      control.type === "radio" &&
-      control.getAttribute("aria-invalid") === "true"
+      control.type === "radio"
     ) {
       const fieldset = control.closest("fieldset");
       if (fieldset) {
@@ -125,7 +127,8 @@ if (form) {
     } else if (
       (control instanceof HTMLInputElement ||
         control instanceof HTMLSelectElement) &&
-      control.getAttribute("aria-invalid") === "true"
+      (control.type === "checkbox" ||
+        control instanceof HTMLSelectElement)
     ) {
       validasiField(control);
     }
@@ -308,15 +311,20 @@ if (form && preview) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const semuaValid = fields.every((field) => validasiField(field));
-    const topikValid = topikInputs.some((input) => input.checked);
+    const hasilValidasiField = fields.map((field) => validasiField(field));
+    const semuaValid = hasilValidasiField.every(Boolean);
+    const metodeInputs = form.querySelectorAll(
+      'input[name="metode_pesanan"]',
+    );
+    const metodeValid = validasiRadioGroup(metodeInputs);
+    const topikValid = validasiRadioGroup(topikInputs);
 
-    if (!semuaValid || !topikValid || !form.checkValidity()) {
-      if (formFeedback) {
-        formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
-        formFeedback.classList.remove("success");
-      }
-
+    if (
+      !semuaValid ||
+      !metodeValid ||
+      !topikValid ||
+      !form.checkValidity()
+    ) {
       form.reportValidity();
       form.querySelector(":invalid")?.focus();
       return;

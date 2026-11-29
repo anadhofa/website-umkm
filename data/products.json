@@ -1,0 +1,74 @@
+[
+  {
+    "id": "coffee-mint",
+    "name": "Coffee Mint",
+    "category": "Coffee",
+    "price": 25000,
+    "stock": 12,
+    "featured": true,
+    "description": "Kopi dengan perpaduan mint yang menenangkan."
+  },
+  {
+    "id": "cold-coffee-mint",
+    "name": "Cold Coffee Mint",
+    "category": "Cold",
+    "price": 25000,
+    "stock": 4,
+    "featured": true,
+    "description": "Kopi dingin dengan perpaduan mint yang menyegarkan."
+  },
+  {
+    "id": "cold-brew-aren",
+    "name": "Cold Brew Aren",
+    "category": "Cold",
+    "price": 22000,
+    "stock": 6,
+    "featured": false,
+    "description": "Cold brew dengan rasa manis gula aren."
+  },
+  {
+    "id": "kopi-tubruk-signature",
+    "name": "Kopi Tubruk Signature",
+    "category": "Coffee",
+    "price": 45000,
+    "stock": 10,
+    "featured": true,
+    "description": "Kopi tubruk dengan cita rasa khas."
+  },
+  {
+    "id": "affogato-coffee",
+    "name": "Affogato Coffee",
+    "category": "Coffee",
+    "price": 28000,
+    "stock": 0,
+    "featured": false,
+    "description": "Kopi dengan perpaduan es krim yang lembut."
+  },
+  {
+    "id": "caramel-macchiato",
+    "name": "Caramel Macchiato",
+    "category": "Coffee",
+    "price": 30000,
+    "stock": 8,
+    "featured": false,
+    "description": "Kopi susu dengan rasa karamel yang manis."
+  },
+  {
+    "id": "hot-chocolate",
+    "name": "Hot Chocolate",
+    "category": "Chocolate",
+    "price": 24000,
+    "stock": 7,
+    "featured": false,
+    "description": "Cokelat hangat dengan rasa manis dan creamy."
+  },
+  {
+    "id": "strawberry-latte",
+    "name": "Strawberry Latte",
+    "category": "Latte",
+    "price": 27000,
+    "stock": 5,
+    "featured": false,
+    "description": "Latte dengan rasa stroberi yang segar."
+  }
+]

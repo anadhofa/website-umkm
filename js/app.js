@@ -1,79 +1,5 @@
 "use strict";
 
-const produkUmkm = [
-  {
-    nama: "Coffee Mint",
-    kategori: "Coffee",
-    harga: 25000,
-    stok: 12,
-    unggulan: true,
-    deskripsi: "Kopi dengan perpaduan mint yang menenangkan.",
-    gambar: "assets/images/coffe mint.jpeg",
-  },
-  {
-    nama: "Cold Coffee Mint",
-    kategori: "Cold",
-    harga: 25000,
-    stok: 4,
-    unggulan: true,
-    deskripsi: "Kopi dingin dengan perpaduan mint yang menyegarkan.",
-    gambar: "assets/images/cold coffe mint.jpeg",
-  },
-  {
-    nama: "Cold Brew Aren",
-    kategori: "Cold",
-    harga: 22000,
-    stok: 6,
-    unggulan: false,
-    deskripsi: "Cold brew dengan rasa manis gula aren.",
-    gambar: "assets/images/cold brew aren.jpeg",
-  },
-  {
-    nama: "Kopi Tubruk Signature",
-    kategori: "Coffee",
-    harga: 45000,
-    stok: 10,
-    unggulan: true,
-    deskripsi: "Kopi tubruk dengan cita rasa khas.",
-    gambar: "assets/images/tubruk signature.jpeg",
-  },
-  {
-    nama: "Affogato Coffee",
-    kategori: "Coffee",
-    harga: 28000,
-    stok: 0,
-    unggulan: false,
-    deskripsi: "Kopi dengan perpaduan es krim yang lembut.",
-    gambar: "assets/images/affogatto coffe.jpeg",
-  },
-  {
-    nama: "Caramel Macchiato",
-    kategori: "Coffee",
-    harga: 30000,
-    stok: 8,
-    unggulan: false,
-    deskripsi: "Kopi susu dengan rasa karamel yang manis.",
-    gambar: "assets/images/caramel machiato.jpeg",
-  },
-  {
-    nama: "Hot Chocolate",
-    kategori: "Chocolate",
-    harga: 24000,
-    stok: 7,
-    unggulan: false,
-    deskripsi: "Cokelat hangat dengan rasa manis dan creamy.",
-    gambar: "assets/images/hot chocolate.jpeg",
-  },
-  {
-    nama: "Strawberry Latte",
-    kategori: "Latte",
-    harga: 27000,
-    stok: 5,
-    unggulan: false,
-    deskripsi: "Latte dengan rasa stroberi yang segar.",
-    gambar: "assets/images/srawberry latte.jpeg",
-  },
-];
 function statusStok(stok) {
   if (stok <= 0) {
     return { label: "Stok habis", className: "empty" };
@@ -100,8 +26,8 @@ function buatElemenProduk(produk, tampilkanGambar = false) {
 
   if (tampilkanGambar) {
     const image = document.createElement("img");
-    image.src = produk.gambar;
-    image.alt = produk.nama;
+    image.src = produk.image;
+    image.alt = produk.name;
     image.width = 640;
     image.height = 360;
     image.loading = "lazy";
@@ -109,20 +35,20 @@ function buatElemenProduk(produk, tampilkanGambar = false) {
   }
 
   const title = document.createElement("h3");
-  title.textContent = produk.nama;
+  title.textContent = produk.name;
 
   const category = document.createElement("p");
   category.classList.add("category-note");
-  category.textContent = produk.kategori;
+  category.textContent = produk.category;
 
   const description = document.createElement("p");
-  description.textContent = produk.deskripsi;
+  description.textContent = produk.description;
 
   const price = document.createElement("p");
   price.classList.add("price");
-  price.textContent = formatRupiah(produk.harga);
+  price.textContent = formatRupiah(produk.price);
 
-  const stockStatus = statusStok(produk.stok);
+  const stockStatus = statusStok(produk.stock);
   const stock = document.createElement("span");
   stock.classList.add("stock-badge");
   if (stockStatus.className) {
@@ -139,8 +65,8 @@ function buatElemenProduk(produk, tampilkanGambar = false) {
     removeButton.classList.add("ghost-button");
     removeButton.addEventListener("click", () => {
       card.remove();
-      console.log(`Kartu produk "${produk.nama}" disembunyikan.`);
-      const produkStatus = document.querySelector("#produk-status");
+      console.log(`Kartu produk "${produk.name}" disembunyikan.`);
+      const produkStatus = document.querySelector("#catalog-status");
       if (produkStatus) {
         produkStatus.textContent =
           "Satu kartu disembunyikan dari tampilan sementara.";
@@ -161,7 +87,7 @@ function buatEmptyState(kategori) {
 
 function renderProduk(kategoriAktif = "Semua") {
   const produkGrid = document.querySelector("#produk-grid");
-  const produkStatus = document.querySelector("#produk-status");
+  const produkStatus = document.querySelector("#catalog-status");
   const gridLokal = document.querySelector("#produk-dinamis");
   const ringkasan = document.querySelector("#produk-ringkasan");
   const unggulan = document.querySelector("#produk-unggulan");
@@ -169,7 +95,7 @@ function renderProduk(kategoriAktif = "Semua") {
   if (produkGrid && produkStatus) {
     const produkTampil = kategoriAktif === "Semua"
       ? produkUmkm
-      : produkUmkm.filter((produk) => produk.kategori === kategoriAktif);
+      : produkUmkm.filter((produk) => produk.category === kategoriAktif);
 
     produkGrid.replaceChildren();
 
@@ -185,15 +111,15 @@ function renderProduk(kategoriAktif = "Semua") {
   }
 
   if (gridLokal && ringkasan && unggulan) {
-    const produkTersedia = produkUmkm.filter((produk) => produk.stok > 0);
-    const produkUnggulan = produkTersedia.find((produk) => produk.unggulan);
+    const produkTersedia = produkUmkm.filter((produk) => produk.stock > 0);
+    const produkUnggulan = produkTersedia.find((produk) => produk.featured);
 
     gridLokal.replaceChildren(
       ...produkTersedia.map((produk) => buatElemenProduk(produk)),
     );
     ringkasan.textContent = `${produkTersedia.length} produk tersedia dari ${produkUmkm.length} data.`;
     unggulan.textContent = produkUnggulan
-      ? `Produk unggulan: ${produkUnggulan.nama}`
+      ? `Produk unggulan: ${produkUnggulan.name}`
       : "Belum ada produk unggulan.";
   }
 }

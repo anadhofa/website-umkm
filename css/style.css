@@ -1052,7 +1052,7 @@ th[colspan] {
 }
 .js-product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--space-4);
 }
 
@@ -1102,9 +1102,25 @@ th[colspan] {
   margin-block: 0 var(--space-2);
 }
 
-.produk-status {
+.catalog-status {
   margin-block: 0;
   color: var(--color-muted);
+}
+
+.catalog-status.loading {
+  color: #92400e;
+}
+
+.catalog-status.success {
+  color: #166534;
+}
+
+.catalog-status.empty {
+  color: var(--color-muted);
+}
+
+.catalog-status.error {
+  color: #991b1b;
 }
 
 .product-section .product-grid {
