@@ -1,6 +1,5 @@
 const DATA_URL = "data/products.json";
 const catalogStatus = document.querySelector("#catalog-status");
-const katalogGrid = document.querySelector("#produk-grid");
 const produkGrid = document.querySelector("#produk-dinamis");
 const produkRingkasan = document.querySelector("#produk-ringkasan");
 const produkUnggulan = document.querySelector("#produk-unggulan");
@@ -8,7 +7,6 @@ const tombolFilter = document.querySelectorAll("[data-filter]");
 
 console.log("data/products.json");
 console.log("catalog-status", catalogStatus);
-console.log("produk-grid", katalogGrid);  
 console.log("produk-dinamis", produkGrid);
 console.log("produk-ringkasan", produkRingkasan);
 console.log("produk-unggulan", produkUnggulan);
@@ -26,7 +24,6 @@ function setStatus(state, message) {
 
   // Set aria-busy attribute to indicate loading state for accessibility
   const isLoading = state === "loading";
-  katalogGrid.setAttribute("aria-busy", String(isLoading));
   produkGrid.setAttribute("aria-busy", String(isLoading));
 }
 
@@ -63,7 +60,6 @@ async function loadProducts() {
     applyFilter(activeCategory);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    katalogGrid.replaceChildren();
     produkGrid.replaceChildren();
     produkRingkasan.textContent = "Data produk tidak dapat dimuat.";
     produkUnggulan.textContent =
@@ -73,28 +69,39 @@ async function loadProducts() {
 }
 
 function createEmptyState() {
+  const column = document.createElement("div");
+  column.classList.add("col-12");
   const message = document.createElement("p");
   message.classList.add("empty-state");
   message.textContent = `Belum ada produk dalam kategori ${activeCategory}.`;
-  return message;
+  column.append(message);
+  return column;
 }
 
-function createProductCard(product, isCatalogCard = false) {
-  const card = document.createElement("article");
-  card.classList.add(isCatalogCard ? "product-card" : "js-product-card");
-  card.setAttribute("aria-label", `Produk: ${product.name}`);
+function createProductCard(product) {
+  const column = document.createElement("article");
+  column.classList.add("col-md-6", "col-lg-4");
+  column.setAttribute("aria-label", `Produk: ${product.name}`);
+
+  const card = document.createElement("div");
+  card.classList.add("card", "js-product-card", "h-100", "shadow-sm");
+  const body = document.createElement("div");
+  body.classList.add("card-body", "d-flex", "flex-column", "gap-2");
+
   const title = document.createElement("h3");
+  title.classList.add("h5", "card-title");
   title.textContent = product.name;
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
+  category.classList.add("category-note", "card-text");
   category.textContent = product.category;
 
   const description = document.createElement("p");
+  description.classList.add("card-text");
   description.textContent = product.description;
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.classList.add("price", "mb-3");
   price.textContent = new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -102,7 +109,7 @@ function createProductCard(product, isCatalogCard = false) {
   }).format(product.price);
 
   const stock = document.createElement("span");
-  stock.classList.add("stock-badge");
+  stock.classList.add("badge", "stock-badge");
   if (product.stock <= 0) {
     stock.classList.add("empty");
     stock.textContent = "Stok habis";
@@ -113,12 +120,13 @@ function createProductCard(product, isCatalogCard = false) {
     stock.textContent = "Tersedia";
   }
 
-  card.append(title, category, description, price, stock);
-  return card;
+  body.append(title, category, description, price, stock);
+  card.append(body);
+  column.append(card);
+  return column;
 }
 
 function renderProducts(items) {
-  katalogGrid.replaceChildren();
   produkGrid.replaceChildren();
 
   const featuredProduct = products.find(
@@ -130,7 +138,6 @@ function renderProducts(items) {
     : "Belum ada produk unggulan.";
 
   if (items.length === 0) {
-    katalogGrid.append(createEmptyState());
     produkGrid.append(createEmptyState());
     produkRingkasan.textContent = products.length === 0
       ? "Belum ada data produk."
@@ -143,10 +150,6 @@ function renderProducts(items) {
     );
     return;
   }
-
-  items.forEach((product) => {
-    katalogGrid.append(createProductCard(product, true));
-  });
 
   if (availableProducts.length === 0) {
     produkGrid.append(createEmptyState());
