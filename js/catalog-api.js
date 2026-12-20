@@ -1,3 +1,4 @@
+// untuk memuat data produk dari file JSON dan menampilkan di halaman web
 const DATA_URL = "data/products.json";
 const catalogStatus = document.querySelector("#catalog-status");
 const produkGrid = document.querySelector("#produk-dinamis");
@@ -22,7 +23,7 @@ function setStatus(state, message) {
   }
   catalogStatus.textContent = message;
 
-  // Set aria-busy attribute to indicate loading state for accessibility
+  // untuk mengatur atribut aria-busy pada grid produk saat memuat data
   const isLoading = state === "loading";
   produkGrid.setAttribute("aria-busy", String(isLoading));
 }

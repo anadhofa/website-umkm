@@ -1,3 +1,4 @@
+// Simpan preferensi kontak ke localStorage
 const STORAGE_KEY = "kopi-nusa-preferensi-kontak";
 
 function simpanPreferensi() {

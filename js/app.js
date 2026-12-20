@@ -92,7 +92,7 @@ function renderProduk(kategoriAktif = "Semua") {
   const ringkasan = document.querySelector("#produk-ringkasan");
   const unggulan = document.querySelector("#produk-unggulan");
 
-  if (produkGrid && produkStatus) {
+  if (produkGrid && produkStatus) { //untuk menampilkan produk di halaman katalog
     const produkTampil = kategoriAktif === "Semua"
       ? produkUmkm
       : produkUmkm.filter((produk) => produk.category === kategoriAktif);
